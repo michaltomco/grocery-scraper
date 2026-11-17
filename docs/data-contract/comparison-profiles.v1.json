@@ -1,0 +1,112 @@
+{
+  "version": "1.0-draft",
+  "scope": "Example profiles for the acceptance cases; not an exhaustive product-family catalogue",
+  "rules": [
+    "All required facts need supporting evidence. Unknown required facts leave comparison_profile_id null.",
+    "A shared profile permits comparison of alternatives, not SKU identity or equal nutrition.",
+    "Units require verified quantity/basis. Attributes not in a profile remain visible and available for filters."
+  ],
+  "profiles": [
+    {
+      "id": "apple.fresh.whole",
+      "product_family_id": "apple",
+      "category_id": "produce.fruit",
+      "comparison_unit": "kg",
+      "required_facts": {
+        "form": "fresh",
+        "preparation": "whole"
+      }
+    },
+    {
+      "id": "apple_juice.100_percent",
+      "product_family_id": "apple_juice",
+      "category_id": "drinks.juice",
+      "comparison_unit": "l",
+      "required_facts": {
+        "juice_percent": 100
+      }
+    },
+    {
+      "id": "strawberry.fresh.whole",
+      "product_family_id": "strawberry",
+      "category_id": "produce.fruit",
+      "comparison_unit": "kg",
+      "required_facts": {
+        "form": "fresh",
+        "preparation": "whole"
+      }
+    },
+    {
+      "id": "strawberry.frozen.unsweetened",
+      "product_family_id": "strawberry",
+      "category_id": "produce.fruit",
+      "comparison_unit": "kg",
+      "required_facts": {
+        "form": "frozen",
+        "added_sugar": false
+      }
+    },
+    {
+      "id": "strawberry.dried.unsweetened",
+      "product_family_id": "strawberry",
+      "category_id": "produce.fruit",
+      "comparison_unit": "kg",
+      "required_facts": {
+        "form": "dried",
+        "added_sugar": false
+      }
+    },
+    {
+      "id": "yogurt.dairy.strawberry.3_percent.sweetened",
+      "product_family_id": "fruit_yogurt",
+      "category_id": "dairy_eggs_alternatives.yogurt",
+      "comparison_unit": "kg",
+      "required_facts": {
+        "base": "dairy",
+        "fat_percent": 3,
+        "flavour": "strawberry",
+        "added_sugar": true
+      }
+    },
+    {
+      "id": "smoothie.strawberry_banana",
+      "product_family_id": "smoothie",
+      "category_id": "drinks.smoothies",
+      "comparison_unit": "l",
+      "required_facts": {
+        "fruit_blend": [
+          "strawberry",
+          "banana"
+        ]
+      }
+    },
+    {
+      "id": "peanut_butter.100_percent",
+      "product_family_id": "peanut_butter",
+      "category_id": "cooking.nut_butters",
+      "comparison_unit": "kg",
+      "required_facts": {
+        "peanut_percent": 100
+      }
+    },
+    {
+      "id": "oat_drink.unsweetened",
+      "product_family_id": "oat_drink",
+      "category_id": "drinks.plant_drinks",
+      "comparison_unit": "l",
+      "required_facts": {
+        "base": "oat",
+        "added_sugar": false
+      }
+    },
+    {
+      "id": "tomato_paste.double_concentrated",
+      "product_family_id": "tomato_paste",
+      "category_id": "cooking.sauces",
+      "comparison_unit": "kg",
+      "required_facts": {
+        "concentration": "double"
+      }
+    }
+  ]
+}

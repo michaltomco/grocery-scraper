@@ -1,0 +1,895 @@
+{
+  "reference_commit": "5653ff0457559402dcfcf37ef45f7abbe557b8f8",
+  "notes": "Object order is significant for ordered matching. Sets are serialized as sorted arrays.",
+  "tables": {
+    "scrapers/common.py": {
+      "KUPI_HEADERS": {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "Accept-Language": "cs-CZ,cs;q=0.9,en;q=0.8"
+      },
+      "KUPI_FOOD_CATEGORIES": [
+        [
+          "Ovoce a zelenina",
+          "ovoce-a-zelenina"
+        ],
+        [
+          "Pečivo",
+          "pecivo"
+        ],
+        [
+          "Mléčné výrobky a vejce",
+          "mlecne-vyrobky-a-vejce"
+        ],
+        [
+          "Maso, uzeniny a ryby",
+          "maso-drubez-a-ryby"
+        ],
+        [
+          "Lahůdky",
+          "lahudky"
+        ],
+        [
+          "Konzervy",
+          "konzervy"
+        ],
+        [
+          "Mražené a instantní potraviny",
+          "mrazene-a-instantni-potraviny"
+        ],
+        [
+          "Nealko nápoje",
+          "nealko-napoje"
+        ],
+        [
+          "Vaření a pečení",
+          "vareni-a-peceni"
+        ],
+        [
+          "Sladkosti a slané snacky",
+          "sladkosti-a-slane-snacky"
+        ],
+        [
+          "Zdravá výživa",
+          "zdrava-vyziva"
+        ],
+        [
+          "Alkohol",
+          "alkohol"
+        ]
+      ],
+      "FIELDNAMES": [
+        "store",
+        "category",
+        "product_id",
+        "product_name",
+        "canonical_product_name",
+        "price",
+        "old_price",
+        "currency",
+        "unit_price",
+        "price_per_kg",
+        "price_per_piece",
+        "loyalty_required",
+        "loyalty_program",
+        "loyalty_price",
+        "discount_label",
+        "date_range",
+        "url",
+        "image_url",
+        "scraped_at"
+      ],
+      "CANONICAL_WORDS": {
+        "avokádo": "avokado",
+        "avokado": "avokado",
+        "avocado": "avokado",
+        "ananas": "ananas",
+        "banan": "banany",
+        "banany": "banany",
+        "boruvka": "boruvky",
+        "boruvky": "boruvky",
+        "brambor": "brambory",
+        "brambory": "brambory",
+        "broskev": "broskve",
+        "broskve": "broskve",
+        "cuketa": "cuketa",
+        "cukety": "cuketa",
+        "hrozny": "hrozny",
+        "jablka": "jablka",
+        "jablko": "jablka",
+        "jahoda": "jahody",
+        "jahody": "jahody",
+        "kedlubna": "kedlubna",
+        "kedlubny": "kedlubna",
+        "kiwi": "kiwi",
+        "kvetak": "kvetak",
+        "mandarinka": "mandarinky",
+        "mandarinky": "mandarinky",
+        "meloun": "meloun",
+        "melouny": "meloun",
+        "merunka": "merunky",
+        "merunky": "merunky",
+        "mrkev": "mrkev",
+        "nektarinka": "nektarinky",
+        "nektarinky": "nektarinky",
+        "okurka": "okurka",
+        "okurky": "okurka",
+        "paprika": "paprika",
+        "papriky": "paprika",
+        "rajce": "rajcata",
+        "rajcata": "rajcata",
+        "redkvicky": "redkvicky",
+        "tresne": "tresne",
+        "tresen": "tresne",
+        "zampiony": "zampiony",
+        "zeli": "zeli",
+        "dyne": "dyne_hokkaido"
+      },
+      "DESCRIPTOR_WORDS": [
+        "bezsemenne",
+        "bila",
+        "bile",
+        "bily",
+        "cervena",
+        "cervene",
+        "ceska",
+        "cherry",
+        "delicious",
+        "farma",
+        "golden",
+        "hadovka",
+        "hokkaido",
+        "kerikova",
+        "konzumni",
+        "nakladacky",
+        "rane",
+        "salatova",
+        "svazek",
+        "vodni",
+        "waikiki",
+        "zlute"
+      ],
+      "STORE_WORDS": [
+        "albert",
+        "billa",
+        "bonvia",
+        "lidl",
+        "tesco"
+      ],
+      "STORE_BRAND": {
+        "Lidl": {
+          "color": "#facc15",
+          "initial": "L",
+          "loyalty_program": "Lidl Plus"
+        },
+        "Tesco": {
+          "color": "#f87171",
+          "initial": "T",
+          "loyalty_program": "Clubcard"
+        },
+        "Albert": {
+          "color": "#60a5fa",
+          "initial": "A",
+          "loyalty_program": "Můj Albert"
+        },
+        "Billa": {
+          "color": "#cc1f2c",
+          "initial": "B",
+          "loyalty_program": "Billa Club"
+        }
+      },
+      "CZECH_MONTHS": {
+        "ledna": 1,
+        "února": 2,
+        "března": 3,
+        "dubna": 4,
+        "května": 5,
+        "června": 6,
+        "července": 7,
+        "srpna": 8,
+        "září": 9,
+        "října": 10,
+        "listopadu": 11,
+        "prosince": 12
+      }
+    },
+    "nutrition.py": {
+      "CACHE_VERSION": 13,
+      "NUTRIENTS": {
+        "energy-kcal_100g": [
+          "kcal",
+          "Calories"
+        ],
+        "energy-kj_100g": [
+          "kJ",
+          "Energy"
+        ],
+        "proteins_100g": [
+          "g",
+          "Protein"
+        ],
+        "carbohydrates_100g": [
+          "g",
+          "Carbs"
+        ],
+        "fat_100g": [
+          "g",
+          "Fat"
+        ],
+        "saturated-fat_100g": [
+          "g",
+          "Saturated fat"
+        ],
+        "monounsaturated-fat_100g": [
+          "g",
+          "Monounsaturated fat"
+        ],
+        "polyunsaturated-fat_100g": [
+          "g",
+          "Polyunsaturated fat"
+        ],
+        "trans-fat_100g": [
+          "g",
+          "Trans fat"
+        ],
+        "omega-3-fat_100g": [
+          "g",
+          "Omega-3 fat"
+        ],
+        "omega-6-fat_100g": [
+          "g",
+          "Omega-6 fat"
+        ],
+        "omega-9-fat_100g": [
+          "g",
+          "Omega-9 fat"
+        ],
+        "fiber_100g": [
+          "g",
+          "Fiber"
+        ],
+        "sugars_100g": [
+          "g",
+          "Sugars"
+        ],
+        "starch_100g": [
+          "g",
+          "Starch"
+        ],
+        "salt_100g": [
+          "g",
+          "Salt"
+        ],
+        "sodium_100g": [
+          "g",
+          "Sodium"
+        ],
+        "alcohol_100g": [
+          "g",
+          "Alcohol"
+        ],
+        "cholesterol_100g": [
+          "mg",
+          "Cholesterol"
+        ],
+        "calcium_100g": [
+          "mg",
+          "Calcium"
+        ],
+        "iron_100g": [
+          "mg",
+          "Iron"
+        ],
+        "magnesium_100g": [
+          "mg",
+          "Magnesium"
+        ],
+        "phosphorus_100g": [
+          "mg",
+          "Phosphorus"
+        ],
+        "vitamin-c_100g": [
+          "mg",
+          "Vitamin C"
+        ],
+        "potassium_100g": [
+          "mg",
+          "Potassium"
+        ],
+        "zinc_100g": [
+          "mg",
+          "Zinc"
+        ],
+        "copper_100g": [
+          "mg",
+          "Copper"
+        ],
+        "manganese_100g": [
+          "mg",
+          "Manganese"
+        ],
+        "selenium_100g": [
+          "µg",
+          "Selenium"
+        ],
+        "vitamin-a_100g": [
+          "µg",
+          "Vitamin A"
+        ],
+        "vitamin-d_100g": [
+          "µg",
+          "Vitamin D"
+        ],
+        "vitamin-e_100g": [
+          "mg",
+          "Vitamin E"
+        ],
+        "vitamin-k_100g": [
+          "µg",
+          "Vitamin K"
+        ],
+        "vitamin-b1_100g": [
+          "mg",
+          "Vitamin B1"
+        ],
+        "vitamin-b2_100g": [
+          "mg",
+          "Vitamin B2"
+        ],
+        "vitamin-pp_100g": [
+          "mg",
+          "Vitamin B3"
+        ],
+        "pantothenic-acid_100g": [
+          "mg",
+          "Vitamin B5"
+        ],
+        "vitamin-b6_100g": [
+          "mg",
+          "Vitamin B6"
+        ],
+        "biotin_100g": [
+          "µg",
+          "Vitamin B7 (Biotin)"
+        ],
+        "folates_100g": [
+          "µg",
+          "Vitamin B9"
+        ],
+        "vitamin-b12_100g": [
+          "µg",
+          "Vitamin B12"
+        ]
+      },
+      "QUERY_ALIASES": {
+        "avokado": "avocado",
+        "banany": "banana",
+        "bataty": "sweet potato orange flesh raw",
+        "boruvky": "blueberry",
+        "brambory": "potato",
+        "ananas": "pineapple raw",
+        "citrony_bio_nature_s_promise": "lemons",
+        "broskve": "peach",
+        "hrozny": "grapes",
+        "hliva_ustricna": "oyster mushroom",
+        "jarni_cibule_svazek": "spring onions",
+        "jablka": "apple",
+        "jahody": "strawberries",
+        "mandarinky": "mandarin",
+        "merunky": "apricot",
+        "mrkev": "carrot",
+        "nektarinky": "nectarine",
+        "okurka": "cucumber",
+        "paprika": "green sweet pepper raw",
+        "pomerance": "oranges",
+        "rajcata": "red tomatoes",
+        "rajcata_cherry": "red tomatoes",
+        "rajcata_cherry_kerikova": "red tomatoes",
+        "rajcata_kerikova": "red tomatoes",
+        "meloun_vodni": "watermelon raw",
+        "zampiony": "button mushrooms",
+        "paprika_cervena": "red bell pepper raw",
+        "paprika_bila": "white pepper raw",
+        "dyne_hokkaido": "pumpkin raw",
+        "dyne_hokkaido_ceska_farma": "pumpkin raw",
+        "sojove_klicky_menu_inspirace": "mung bean sprouts raw",
+        "salat_rodinny_mix": "lettuce raw",
+        "salat_polnicek": "lamb lettuce raw",
+        "salat_krupavy_crispy": "iceberg lettuce raw"
+      },
+      "UNSUPPORTED_NUTRITION_PRODUCTS": [
+        "mix_do_polevek_a_omacek_menu_inspirace",
+        "mix_farmarsky_menu_inspirace",
+        "mix_zeleninovy_menu_inspirace",
+        "mrkev_kvetak",
+        "salat_baby_listy_mix",
+        "salat_fresco_mix",
+        "salat_party_mix_ready",
+        "salat_rodinny",
+        "salat_rodinny_mix",
+        "salat_s_cervenou_repou",
+        "salat_saporito",
+        "salat_sezonni_ready"
+      ],
+      "SUBSTRING_ALIASES": {
+        "brambor": "potato",
+        "brokolice": "broccoli",
+        "cibul": "onion",
+        "citron": "lemon",
+        "cuketa": "zucchini",
+        "dyne": "pumpkin",
+        "fiky": "fig",
+        "hrus": "pear",
+        "kukuric": "corn",
+        "kvetak": "cauliflower",
+        "lilek": "eggplant",
+        "limet": "lime",
+        "malin": "raspberry",
+        "mang": "mango",
+        "meloun": "melon",
+        "ostruz": "blackberry",
+        "porek": "leek",
+        "redkv": "radish",
+        "rukola": "arugula",
+        "salat": "lettuce",
+        "svest": "plum",
+        "rajcat": "tomato",
+        "paprik": "pepper",
+        "celer": "celery",
+        "cesnek": "garlic",
+        "mrkev": "carrot"
+      },
+      "USDA_LABELS": {
+        "energy": "Calories",
+        "protein": "Protein",
+        "carbohydrate": "Carbs",
+        "total lipid": "Fat",
+        "fiber": "Fiber",
+        "calcium": "Calcium",
+        "iron": "Iron",
+        "magnesium": "Magnesium",
+        "phosphorus": "Phosphorus",
+        "potassium": "Potassium",
+        "sodium": "Sodium",
+        "zinc": "Zinc",
+        "copper": "Copper",
+        "manganese": "Manganese",
+        "selenium": "Selenium",
+        "vitamin a": "Vitamin A",
+        "vitamin c": "Vitamin C",
+        "vitamin d": "Vitamin D",
+        "vitamin e": "Vitamin E",
+        "vitamin k": "Vitamin K",
+        "thiamin": "Vitamin B1",
+        "riboflavin": "Vitamin B2",
+        "niacin": "Vitamin B3",
+        "pantothenic acid": "Vitamin B5",
+        "vitamin b-6": "Vitamin B6",
+        "biotin": "Vitamin B7 (Biotin)",
+        "folate": "Vitamin B9",
+        "vitamin b-12": "Vitamin B12",
+        "linolenic acid": "Omega-3 fat",
+        "linoleic acid": "Omega-6 fat",
+        "oleic acid": "Omega-9 fat",
+        "18:3 n-3": "Omega-3 fat",
+        "18:2": "Omega-6 fat",
+        "18:1": "Omega-9 fat"
+      },
+      "PROCESSED_FOOD_MARKERS": [
+        "candy",
+        "cereal",
+        "cheese",
+        "chip",
+        "chips",
+        "cookie",
+        "crackers",
+        "crisp",
+        "drink",
+        "flavored",
+        "flavoured",
+        "juice",
+        "kefir",
+        "powder",
+        "sauce",
+        "seasoning",
+        "snack",
+        "soda",
+        "tortilla",
+        "yogurt"
+      ],
+      "USDA_PROCESSED_MARKERS": [
+        "beverage",
+        "candy",
+        "cereal",
+        "cheese",
+        "chip",
+        "chips",
+        "cookie",
+        "crackers",
+        "crisp",
+        "drink",
+        "flavored",
+        "flavoured",
+        "juice",
+        "kefir",
+        "macaroni",
+        "mixed species",
+        "powder",
+        "prepared",
+        "restaurant",
+        "sauce",
+        "seasoning",
+        "snack",
+        "soda",
+        "tortilla",
+        "yogurt"
+      ],
+      "OPTIONAL_QUERY_TERMS": [
+        "bell",
+        "flesh",
+        "fresh",
+        "orange",
+        "raw",
+        "skin",
+        "white",
+        "without"
+      ]
+    },
+    "build_site.py": {
+      "PIECE_WEIGHT_ESTIMATES_G": {
+        "ananas": 900,
+        "avokado": 150,
+        "brokolice": 500,
+        "celer_rapikaty": 400,
+        "cesnek": 10,
+        "fiky_cerstve": 50,
+        "jarni_cibule_svazek": 100,
+        "kedlubna": 300,
+        "kiwi": 75,
+        "kopr_cerstvy_svazek": 50,
+        "kukurice_klas": 200,
+        "kukurice_klas_ceska_farma": 200,
+        "kukurice_predvarena": 150,
+        "kvetak": 800,
+        "limety": 70,
+        "mango": 300,
+        "mrkev": 100,
+        "okurka": 400,
+        "paprika_cervena": 150,
+        "porek": 250,
+        "salat_little_gem": 150,
+        "salat_little_gem_bio_nature_s_promise": 150
+      },
+      "GENERAL_DISPLAY_NAMES": {
+        "mrkev": "Mrkev",
+        "brambory": "Brambory",
+        "cibule": "Cibule",
+        "paprika": "Paprika",
+        "paprika_cervena": "Paprika červená",
+        "rajcata": "Rajčata",
+        "okurka": "Okurka",
+        "jablka": "Jablka",
+        "banany": "Banány",
+        "hrozny": "Hrozny",
+        "jarni_cibule_svazek": "Jarní cibule"
+      },
+      "RDA_VALUES": {
+        "Calories": [
+          2000,
+          "kcal"
+        ],
+        "Protein": [
+          160,
+          "g"
+        ],
+        "Fat": [
+          100,
+          "g"
+        ],
+        "Carbs": [
+          135,
+          "g"
+        ],
+        "Fiber": [
+          40,
+          "g"
+        ],
+        "Omega-3 fat": [
+          1.6,
+          "g"
+        ],
+        "Omega-6 fat": [
+          17,
+          "g"
+        ],
+        "Vitamin A": [
+          900,
+          "µg"
+        ],
+        "Vitamin B1": [
+          1.2,
+          "mg"
+        ],
+        "Vitamin B2": [
+          1.3,
+          "mg"
+        ],
+        "Vitamin B3": [
+          16,
+          "mg"
+        ],
+        "Vitamin B5": [
+          5,
+          "mg"
+        ],
+        "Vitamin B6": [
+          1.3,
+          "mg"
+        ],
+        "Vitamin B7 (Biotin)": [
+          30,
+          "µg"
+        ],
+        "Vitamin B9": [
+          400,
+          "µg"
+        ],
+        "Vitamin B12": [
+          2.4,
+          "µg"
+        ],
+        "Vitamin C": [
+          90,
+          "mg"
+        ],
+        "Vitamin D": [
+          15,
+          "µg"
+        ],
+        "Vitamin E": [
+          15,
+          "mg"
+        ],
+        "Vitamin K": [
+          120,
+          "µg"
+        ],
+        "Calcium": [
+          1300,
+          "mg"
+        ],
+        "Iron": [
+          18,
+          "mg"
+        ],
+        "Magnesium": [
+          420,
+          "mg"
+        ],
+        "Phosphorus": [
+          1250,
+          "mg"
+        ],
+        "Potassium": [
+          4700,
+          "mg"
+        ],
+        "Sodium": [
+          2300,
+          "mg"
+        ],
+        "Zinc": [
+          11,
+          "mg"
+        ],
+        "Copper": [
+          0.9,
+          "mg"
+        ],
+        "Manganese": [
+          2.3,
+          "mg"
+        ],
+        "Selenium": [
+          55,
+          "µg"
+        ]
+      },
+      "NUTRI_GROUPS": {
+        "Calories & macros": [
+          "Calories",
+          "Carbs",
+          "Fat",
+          "Fiber",
+          "Omega-3 fat",
+          "Omega-6 fat",
+          "Protein"
+        ],
+        "Vitamins": [
+          "Vitamin A",
+          "Vitamin B1",
+          "Vitamin B12",
+          "Vitamin B2",
+          "Vitamin B3",
+          "Vitamin B5",
+          "Vitamin B6",
+          "Vitamin B7 (Biotin)",
+          "Vitamin B9",
+          "Vitamin B9 (Folate)",
+          "Vitamin C",
+          "Vitamin D",
+          "Vitamin E",
+          "Vitamin K"
+        ],
+        "Minerals": [
+          "Calcium",
+          "Copper",
+          "Iron",
+          "Magnesium",
+          "Manganese",
+          "Phosphorus",
+          "Potassium",
+          "Selenium",
+          "Sodium",
+          "Zinc"
+        ]
+      }
+    },
+    "kupi_history.py": {
+      "KUPI_PRICE_HISTORY_FIELDS": [
+        "product_id",
+        "canonical_product_name",
+        "product_name",
+        "observed_date",
+        "series",
+        "price",
+        "currency",
+        "unit",
+        "store_logo_url",
+        "source"
+      ],
+      "GRAPH_SERIES": {
+        "low": "lowest_discount",
+        "avg": "average_discount",
+        "bef": "regular_price"
+      }
+    },
+    "report.py": {
+      "REPORT_FIELDS": [
+        "canonical_product_name",
+        "best_store",
+        "best_price",
+        "best_unit",
+        "best_date_range",
+        "dropped_count",
+        "increased_count"
+      ]
+    }
+  },
+  "stores": {
+    "albert": {
+      "store": "Albert",
+      "url": "https://www.kupi.cz/slevy/ovoce-a-zelenina/albert",
+      "store_location": "Albert stores in Prague via Kupi.cz",
+      "loyalty_program": "Můj Albert"
+    },
+    "billa": {
+      "store": "Billa",
+      "url": "https://www.kupi.cz/slevy/ovoce-a-zelenina/billa",
+      "store_location": "Billa stores in Prague via Kupi.cz",
+      "loyalty_program": "Billa Club"
+    },
+    "lidl": {
+      "store": "Lidl",
+      "url": "https://www.kupi.cz/slevy/ovoce-a-zelenina/lidl",
+      "store_location": "Lidl stores in Prague via Kupi.cz",
+      "loyalty_program": "Lidl Plus"
+    },
+    "tesco": {
+      "store": "Tesco",
+      "url": "https://www.kupi.cz/slevy/ovoce-a-zelenina/tesco",
+      "store_location": "Tesco stores in Prague via Kupi.cz",
+      "loyalty_program": "Clubcard"
+    }
+  },
+  "test_inventory": {
+    "tests/test_build_site.py": [
+      "test_exact_links_are_store_specific_and_loyalty_prices_use_weight",
+      "test_exact_page_shows_price_without_appended_unit",
+      "test_exact_page_shows_raw_price_without_appended_unit_when_source_unit_missing",
+      "test_liquid_offer_shows_per_litre_on_main_and_product_pages",
+      "test_build_keeps_malformed_date_rows_without_crashing",
+      "test_build_shows_active_offers_and_excludes_expired_ones",
+      "test_build_keeps_overlapping_same_store_offers_for_the_next_two_weeks",
+      "test_build_collapses_repeated_scrapes_of_the_same_source_offer",
+      "test_build_collapses_same_visual_offer_from_different_source_products",
+      "test_product_page_current_discounts_shows_name_first",
+      "test_build_shows_all_categories_without_category_filter",
+      "test_kupi_graph_lowest_series_normalizes_units_and_excludes_future_dates",
+      "test_local_daily_price_overrides_kupi_graph_price_for_same_day",
+      "test_normalized_falls_back_to_product_weight_when_unit_price_is_missing",
+      "test_czech_date_range_formatter_collapses_same_day_and_omits_repeated_year",
+      "test_rda_calculations_convert_micrograms_and_milligrams",
+      "test_vitamin_a_iu_without_rae_does_not_receive_an_rda_percentage",
+      "test_html_escaping_and_sparkline_do_not_emit_raw_markup"
+    ],
+    "tests/test_common.py": [
+      "test_malformed_date_range_is_retained_instead_of_crashing",
+      "test_offer_is_active_through_its_end_date",
+      "test_expired_offer_is_not_active",
+      "test_far_future_offer_is_not_active",
+      "test_canonical_name_preserves_avocado_subcategories",
+      "test_avocado_marinade_is_not_canonicalized_as_fresh_avocado",
+      "test_avocado_sauce_plural_is_not_canonicalized_as_fresh_avocado",
+      "test_canonical_name_groups_cherry_and_vine_tomatoes",
+      "test_canonical_name_keeps_watermelon_separate_from_generic_melon",
+      "test_canonical_name_keeps_compote_separate_from_fresh_strawberries",
+      "test_canonical_name_keeps_red_fermented_cabbage_separate",
+      "test_unit_price_normalizes_grams_and_pieces",
+      "test_trailing_package_weight_corrects_bad_source_unit_price",
+      "test_explicit_volume_liters_reads_trailing_l_and_ml",
+      "test_explicit_volume_liters_ignores_non_trailing_and_weight",
+      "test_volume_price_normalizes_to_per_litre",
+      "test_stated_volume_liters_reads_unit_price_reference",
+      "test_stated_volume_price_normalizes_to_per_litre",
+      "test_validity_parses_czech_numeric_range",
+      "test_known_stores_have_consistent_color_initial_and_svg_logo",
+      "test_food_category_runner_combines_category_snapshots",
+      "test_empty_fetch_preserves_existing_snapshot",
+      "test_history_keeps_daily_rescrapes_but_deduplicates_identical_rows",
+      "test_history_backfills_image_for_an_existing_key",
+      "test_merge_deduplicates_same_offer_from_input_files",
+      "test_category_configs_cover_all_food_categories_for_store",
+      "test_extract_products_reads_price_dates_loyalty_and_image"
+    ],
+    "tests/test_frontend.py": [
+      "test_dashboard_theme_filter_ranking_and_date_controls",
+      "test_filters_survive_a_page_reload",
+      "test_main_date_column_keeps_the_full_timeline_visible",
+      "test_mobile_theme_controls_left_and_action_controls_right_on_one_row",
+      "test_product_search_filters_and_persists",
+      "test_category_dropdown_filters_offer_lines",
+      "test_nutrition_filter_shows_only_products_with_nutrition_data",
+      "test_product_detail_nutrition_mode_persists",
+      "test_exact_variant_page_shows_provenance_and_unavailable_state"
+    ],
+    "tests/test_kupi_history.py": [
+      "test_parses_all_daily_price_series_in_prague_dates",
+      "test_returns_no_rows_when_graph_payload_is_missing"
+    ],
+    "tests/test_nutrition.py": [
+      "test_extract_keeps_valid_nutrients_with_source_units",
+      "test_corrupt_cache_is_treated_as_empty",
+      "test_usda_prefers_vitamin_a_rae_over_ambiguous_iu",
+      "test_lime_query_rejects_processed_tortilla_chip_fallback",
+      "test_usda_rejects_kiwi_juice_for_kiwi_query",
+      "test_onion_query_rejects_unrelated_falafel_fallback",
+      "test_usda_second_pass_replaces_open_food_macros",
+      "test_ambiguous_salad_mix_is_marked_unavailable_without_lookup",
+      "test_strawberry_compote_is_marked_unavailable_without_lookup",
+      "test_polnicek_resolves_to_lambs_lettuce",
+      "test_crispy_salad_resolves_to_iceberg_lettuce",
+      "test_get_many_can_use_cache_without_network_requests",
+      "test_get_many_keeps_current_successful_entries_without_fetching",
+      "test_get_many_fetches_new_product_and_persists_result",
+      "test_get_many_retries_a_transient_error_entry",
+      "test_get_many_refreshes_legacy_vitamin_a_iu_cache_entry",
+      "test_get_many_refreshes_processed_open_food_cache_entry",
+      "test_get_many_refreshes_open_food_entry_that_does_not_match_query",
+      "test_get_many_refreshes_usda_juice_entry_for_raw_kiwi",
+      "test_get_many_refreshes_legacy_mixed_open_food_and_usda_entry"
+    ],
+    "tests/test_nutrition_source_harness.py": [
+      "test_identity_rejects_unrelated_variant",
+      "test_parse_nutrition_table",
+      "test_page_lookup_returns_cache_ready_exact_result"
+    ],
+    "tests/test_report.py": [
+      "test_describe_change_reports_direction_delta_and_percentage",
+      "test_main_reports_only_current_offers"
+    ],
+    "tests/test_retailer_manufacturer_nutrition.py": [
+      "test_exact_identity_requires_distinctive_tokens",
+      "test_parse_jsonld_and_nutrition_table"
+    ]
+  }
+}

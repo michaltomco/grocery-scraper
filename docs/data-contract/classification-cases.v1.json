@@ -1,0 +1,283 @@
+{
+  "version": "1.0-draft",
+  "purpose": "Acceptance specification, not classifier output or live observations",
+  "cases": [
+    {
+      "id": "fresh_apple",
+      "raw_name": "Jablka Gala 1 kg",
+      "expected": {
+        "category_id": "produce.fruit",
+        "product_family_id": "apple",
+        "form": "fresh",
+        "preparation": "whole",
+        "comparison_profile_id": "apple.fresh.whole",
+        "comparison_unit": "kg"
+      },
+      "fixture_note": "Synthetic acceptance input: source_attributes represent corroborated facts, not facts inferred from the name. No live classification is asserted.",
+      "source_attributes": {
+        "raw_unprocessed": true,
+        "variety": "Gala"
+      }
+    },
+    {
+      "id": "fresh_apple_other_shop",
+      "raw_name": "Jablka Golden Delicious 750 g",
+      "expected": {
+        "category_id": "produce.fruit",
+        "product_family_id": "apple",
+        "form": "fresh",
+        "preparation": "whole",
+        "comparison_profile_id": "apple.fresh.whole",
+        "comparison_unit": "kg"
+      },
+      "fixture_note": "Synthetic acceptance input: source_attributes represent corroborated facts, not facts inferred from the name. No live classification is asserted.",
+      "source_attributes": {
+        "raw_unprocessed": true,
+        "variety": "Golden Delicious"
+      }
+    },
+    {
+      "id": "apple_juice",
+      "raw_name": "Džus jablko 1 l",
+      "expected": {
+        "category_id": "drinks.juice",
+        "product_family_id": "apple_juice",
+        "form": "prepared",
+        "preparation": "beverage",
+        "comparison_profile_id": "apple_juice.100_percent",
+        "comparison_unit": "l",
+        "storage": "ambient"
+      },
+      "fixture_note": "Synthetic acceptance input: source_attributes represent corroborated facts, not facts inferred from the name. No live classification is asserted.",
+      "source_attributes": {
+        "juice_percent": 100,
+        "storage": "ambient"
+      }
+    },
+    {
+      "id": "fresh_strawberries",
+      "raw_name": "Jahody 250 g",
+      "expected": {
+        "category_id": "produce.fruit",
+        "product_family_id": "strawberry",
+        "form": "fresh",
+        "preparation": "whole",
+        "comparison_profile_id": "strawberry.fresh.whole",
+        "comparison_unit": "kg"
+      },
+      "fixture_note": "Synthetic acceptance input: source_attributes represent corroborated facts, not facts inferred from the name. No live classification is asserted.",
+      "source_attributes": {
+        "raw_unprocessed": true
+      }
+    },
+    {
+      "id": "frozen_strawberries",
+      "raw_name": "Jahody mražené 450 g",
+      "expected": {
+        "category_id": "produce.fruit",
+        "product_family_id": "strawberry",
+        "form": "frozen",
+        "preparation": "whole",
+        "comparison_profile_id": "strawberry.frozen.unsweetened",
+        "comparison_unit": "kg"
+      },
+      "fixture_note": "Synthetic acceptance input: source_attributes represent corroborated facts, not facts inferred from the name. No live classification is asserted.",
+      "source_attributes": {
+        "added_sugar": false
+      }
+    },
+    {
+      "id": "dried_strawberries",
+      "raw_name": "Jahody sušené 100 g",
+      "expected": {
+        "category_id": "produce.fruit",
+        "product_family_id": "strawberry",
+        "form": "dried",
+        "preparation": "whole",
+        "comparison_profile_id": "strawberry.dried.unsweetened",
+        "comparison_unit": "kg"
+      },
+      "fixture_note": "Synthetic acceptance input: source_attributes represent corroborated facts, not facts inferred from the name. No live classification is asserted.",
+      "source_attributes": {
+        "added_sugar": false
+      }
+    },
+    {
+      "id": "strawberry_yogurt",
+      "raw_name": "Jogurt jahoda 150 g",
+      "expected": {
+        "category_id": "dairy_eggs_alternatives.yogurt",
+        "product_family_id": "fruit_yogurt",
+        "form": "prepared",
+        "preparation": "fermented",
+        "comparison_profile_id": "yogurt.dairy.strawberry.3_percent.sweetened",
+        "comparison_unit": "kg",
+        "storage": "chilled"
+      },
+      "fixture_note": "Synthetic acceptance input: source_attributes represent corroborated facts, not facts inferred from the name. No live classification is asserted.",
+      "source_attributes": {
+        "base": "dairy",
+        "fat_percent": 3,
+        "flavour": "strawberry",
+        "added_sugar": true,
+        "storage": "chilled"
+      }
+    },
+    {
+      "id": "smoothie",
+      "raw_name": "Smoothie jahoda banán 250 ml",
+      "expected": {
+        "category_id": "drinks.smoothies",
+        "product_family_id": "smoothie",
+        "form": "prepared",
+        "preparation": "beverage",
+        "comparison_profile_id": "smoothie.strawberry_banana",
+        "comparison_unit": "l",
+        "storage": "chilled"
+      },
+      "fixture_note": "Synthetic acceptance input: source_attributes represent corroborated facts, not facts inferred from the name. No live classification is asserted.",
+      "source_attributes": {
+        "fruit_blend": [
+          "strawberry",
+          "banana"
+        ],
+        "storage": "chilled"
+      }
+    },
+    {
+      "id": "peanut_butter",
+      "raw_name": "Arašídové máslo 500 g",
+      "expected": {
+        "category_id": "cooking.nut_butters",
+        "product_family_id": "peanut_butter",
+        "form": "prepared",
+        "preparation": "pureed",
+        "comparison_profile_id": "peanut_butter.100_percent",
+        "comparison_unit": "kg",
+        "storage": "ambient"
+      },
+      "fixture_note": "Synthetic acceptance input: source_attributes represent corroborated facts, not facts inferred from the name. No live classification is asserted.",
+      "source_attributes": {
+        "peanut_percent": 100,
+        "storage": "ambient"
+      }
+    },
+    {
+      "id": "oat_drink",
+      "raw_name": "Ovesný nápoj 1 l",
+      "expected": {
+        "category_id": "drinks.plant_drinks",
+        "product_family_id": "oat_drink",
+        "form": "prepared",
+        "preparation": "beverage",
+        "comparison_profile_id": "oat_drink.unsweetened",
+        "comparison_unit": "l",
+        "storage": "ambient"
+      },
+      "fixture_note": "Synthetic acceptance input: source_attributes represent corroborated facts, not facts inferred from the name. No live classification is asserted.",
+      "source_attributes": {
+        "base": "oat",
+        "added_sugar": false,
+        "storage": "ambient"
+      }
+    },
+    {
+      "id": "tomato_paste",
+      "raw_name": "Rajčatový protlak 200 g",
+      "expected": {
+        "category_id": "cooking.sauces",
+        "product_family_id": "tomato_paste",
+        "form": "prepared",
+        "preparation": "pureed",
+        "comparison_profile_id": "tomato_paste.double_concentrated",
+        "comparison_unit": "kg",
+        "storage": "ambient"
+      },
+      "fixture_note": "Synthetic acceptance input: source_attributes represent corroborated facts, not facts inferred from the name. No live classification is asserted.",
+      "source_attributes": {
+        "concentration": "double",
+        "storage": "ambient"
+      }
+    },
+    {
+      "id": "ambiguous",
+      "raw_name": "Ovocná směs 500 g",
+      "expected": {
+        "category_id": "unclassified",
+        "product_family_id": null,
+        "form": "unknown",
+        "preparation": "unknown",
+        "comparison_profile_id": null,
+        "comparison_unit": null
+      },
+      "fixture_note": "No supporting information: never assume fresh fruit.",
+      "source_attributes": {}
+    },
+    {
+      "id": "mixed_coupon",
+      "raw_name": "Sleva 20 % na produkty BILLA BIO",
+      "expected": {
+        "record_kind": "offer",
+        "scope_kind": "product_set",
+        "is_coupon": true,
+        "category_id": null,
+        "product_id": null,
+        "unit_price": null
+      },
+      "fixture_note": "A discount covering multiple kinds of product is not itself a food product.",
+      "source_attributes": {}
+    },
+    {
+      "id": "retailer_misplacement",
+      "raw_name": "Čerstvý jablečný džus 1 l",
+      "source_category_paths": [
+        [
+          "Ovoce a zelenina",
+          "Čerstvé džusy a nápoje"
+        ]
+      ],
+      "expected": {
+        "category_id": "drinks.juice",
+        "product_family_id": "apple_juice",
+        "form": "prepared",
+        "preparation": "beverage",
+        "comparison_profile_id": "apple_juice.100_percent",
+        "comparison_unit": "l",
+        "storage": "chilled"
+      },
+      "fixture_note": "Synthetic acceptance input: source_attributes represent corroborated facts, not facts inferred from the name. No live classification is asserted.",
+      "source_attributes": {
+        "juice_percent": 100,
+        "storage": "chilled"
+      }
+    }
+  ],
+  "must_compare_together": [
+    [
+      "fresh_apple",
+      "fresh_apple_other_shop"
+    ]
+  ],
+  "must_not_compare_together": [
+    [
+      "fresh_apple",
+      "apple_juice"
+    ],
+    [
+      "fresh_strawberries",
+      "frozen_strawberries"
+    ],
+    [
+      "fresh_strawberries",
+      "dried_strawberries"
+    ],
+    [
+      "fresh_strawberries",
+      "strawberry_yogurt"
+    ],
+    [
+      "fresh_strawberries",
+      "smoothie"
+    ]
+  ]
+}

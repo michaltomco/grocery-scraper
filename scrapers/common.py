@@ -54,6 +54,7 @@ FIELDNAMES = [
     "price_per_kg",
     "price_per_piece",
     "loyalty_required",
+    "is_coupon",
     "loyalty_program",
     "loyalty_price",
     "discount_label",
@@ -582,6 +583,18 @@ def number(value: str) -> float | None:
         return None
 
 
+def coupon_status(value: object) -> bool | None:
+    """Explicit coupon provenance; missing data is not proof of a normal discount."""
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower()
+    if text in {"true", "1", "yes"}:
+        return True
+    if text in {"false", "0", "no"}:
+        return False
+    return None
+
+
 def is_true(value: str) -> bool:
     """Interpret a CSV boolean-ish string as True."""
     return str(value).strip().lower() in {"true", "1", "yes", "y"}
@@ -730,6 +743,7 @@ def extract_kupi_discount(
         "price_per_kg": normalized_price["price_per_kg"],
         "price_per_piece": normalized_price["price_per_piece"],
         "loyalty_required": loyalty_required,
+        "is_coupon": "",
         "loyalty_program": config.loyalty_program if loyalty_required else "",
         "loyalty_price": price if loyalty_required else "",
         "discount_label": discount_label,
@@ -904,7 +918,7 @@ def history_key(row: dict) -> tuple[str, ...]:
     # duplicate of an earlier day's row (same product/price/range). Without it,
     # a store that re-scrapes today would be dropped against yesterday's identical
     # key, leaving the newest run with no rows for that store.
-    return tuple(
+    return (str(coupon_status(row.get("is_coupon"))),) + tuple(
         row.get(field, "")
         for field in ("store", "category", "product_id", "date_range", "price", "unit_price", "scraped_at")
     )
@@ -941,6 +955,7 @@ def merge_csvs(input_paths: list[str | Path], output_path: str | Path) -> list[d
         for row in read_csv(input_path):
             normalized_row = {field: row.get(field, "") for field in FIELDNAMES}
             dedupe_key = (
+                coupon_status(normalized_row.get("is_coupon")),
                 normalized_row["store"],
                 normalized_row["category"],
                 normalized_row["product_id"],

@@ -70,7 +70,7 @@ class DashboardBrowserTests(unittest.TestCase):
             history,
             [
                 history_row(store="Billa", date_range="2000-01-01 - 2000-01-02"),
-                history_row(category="Tržnice u Alberta"),
+                history_row(category="Tržnice u Alberta", is_coupon=True),
                 history_row(
                     category="Tržnice u Alberta",
                     product_id="apple-1",
@@ -82,6 +82,7 @@ class DashboardBrowserTests(unittest.TestCase):
                 ),
                 history_row(
                     store="Tesco",
+                    is_coupon=False,
                     product_id="apple-2",
                     price="34.9",
                     unit_price="34,90 Kč / 1 kg",
@@ -241,6 +242,15 @@ class DashboardBrowserTests(unittest.TestCase):
             self.assertIn('stale', billa.inner_text().lower())
             self.assertIn('unknown', panel.locator('[data-retailer="Lidl"]').inner_text())
             self.assert_browser_clean()
+
+    def test_coupon_status_is_visible_on_each_discount_and_product_page(self) -> None:
+        self.page.goto(f"{self.base_url}/index.html", wait_until="networkidle")
+        self.assertEqual(self.page.locator('#t .coupon-badge[data-is-coupon="true"]').inner_text(), "Coupon: Yes")
+        self.assertEqual(self.page.locator('#t .coupon-badge[data-is-coupon="false"]').inner_text(), "Coupon: No")
+        self.assertEqual(self.page.locator('#t .coupon-badge[data-is-coupon="unknown"]').count(), 3)
+        self.page.goto(f"{self.base_url}/products/jablka.html", wait_until="networkidle")
+        self.assertEqual(self.page.locator('.discount-price .coupon-badge').count(), 3)
+        self.assert_browser_clean()
 
     def test_dashboard_theme_filter_ranking_and_date_controls(self) -> None:
         self.page.goto(f"{self.base_url}/index.html", wait_until="networkidle")

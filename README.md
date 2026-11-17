@@ -6,6 +6,10 @@ Billa's daily price scraper still uses Kupi.cz; the direct PDF prototype is not
 production-ready (see "Billa source status" below). Product-image builds do not
 fetch or reuse Kupi images as a fallback for direct retailer images.
 
+For a Rust rewrite, see the [behavioral specification](docs/SPECIFICATION.md),
+including data contracts, compatibility rules, reference tables and acceptance
+examples derived from the current implementation.
+
 ## Direct Tesco Online scraper
 
 `uv run --no-dev python -m scrapers.tesco --output /tmp/tesco-preview.csv --no-history`
