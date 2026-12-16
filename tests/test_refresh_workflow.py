@@ -5,7 +5,7 @@ import unittest
 
 
 class RefreshWorkflowTests(unittest.TestCase):
-    def test_immutable_snapshot_is_post_commit_guarded_and_never_blocks_deploy(self):
+    def test_immutable_snapshot_is_post_commit_guarded(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/refresh-data.yml').read_text()
         steps = re.split(r'^      - ', workflow, flags=re.MULTILINE)[1:]
         snapshot = next(step for step in steps if 'id: snapshot\n' in step)
@@ -17,12 +17,9 @@ class RefreshWorkflowTests(unittest.TestCase):
         self.assertIn("steps.snapshot.outcome == 'success'", upload)
         self.assertIn('snapshot --data-dir "$GITHUB_WORKSPACE" --out-dir nutrition-review-inputs', snapshot)
         self.assertLess(workflow.index('name: Commit refreshed data'), workflow.index('id: snapshot'))
-        self.assertLess(workflow.index('name: nutrition-review-inputs'), workflow.index('name: Trigger website'))
-        deploy = next(step for step in steps if 'name: Trigger website' in step)
-        self.assertIn("always() && steps.commit.outcome == 'success'", deploy)
-        self.assertNotIn('snapshot', deploy)
+        self.assertNotIn('name: Trigger website', workflow, 'Data stays off GitHub, so main never deploys')
 
-    def test_partial_refresh_can_publish_before_reporting_failure(self):
+    def test_partial_refresh_reports_failure_without_publishing_data(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/refresh-data.yml").read_text()
         steps = re.split(r"^      - ", workflow, flags=re.MULTILINE)[1:]
         scrape = next((step for step in steps if "id: scrape\n" in step), "")
@@ -31,9 +28,8 @@ class RefreshWorkflowTests(unittest.TestCase):
         build = next(step for step in steps if "name: Build dashboard" in step)
         self.assertIn("steps.scrape.outputs.merged == 'true'", build)
         commit = next(step for step in steps if "name: Commit refreshed data" in step)
-        self.assertIn("MERGED: ${{ steps.scrape.outputs.merged }}", commit)
-        self.assertIn('if [ "$MERGED" = true ] && [ "$BUILD_OUTCOME" = success ]; then', commit)
-        self.assertIn('git add refresh_status.json', commit)
+        self.assertNotIn("git push", commit)
+        self.assertNotIn("git commit", commit)
         final = steps[-1]
         self.assertIn("steps.scrape.outcome == 'failure'", final)
         self.assertIn("always()", final)

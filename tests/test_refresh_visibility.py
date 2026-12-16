@@ -93,26 +93,16 @@ run.main()
                 self.assertIn(store, text)
             self.assertFalse((Path(tmp) / 'refresh_status.json').exists(), 'Gate must preserve previous attempt status')
 
-    def test_status_is_committed_even_without_a_safe_merge(self):
+    def test_data_is_kept_off_github_and_only_status_is_retained(self):
         workflow = (ROOT / ".github/workflows/refresh-data.yml").read_text()
-        self.assertIn("path: refresh_status.json", workflow, "Retain the status artifact even when commit/push fails")
+        self.assertIn("path: refresh_status.json", workflow, "Retain the status artifact even when scraping fails")
         commit = workflow.split("      - name: Commit refreshed data\n")[1].split("\n      - ")[0]
         self.assertIn("always()", commit)
         self.assertIn("steps.scrape.outcome", commit)
-        script = step_script(workflow, "Commit refreshed data")
-        for merged, build, expected in [("", "skipped", False), ("true", "failure", False), ("true", "success", True)]:
-            with self.subTest(merged=merged, build=build), TemporaryDirectory() as tmp:
-                root = Path(tmp)
-                (root / "refresh_status.json").write_text('{}')
-                git = root / "git"
-                git.write_text('#!/bin/sh\nprintf "%s\\n" "$*" >> "$LOG"\nif [ "$1" = diff ]; then exit 1; fi\n')
-                git.chmod(0o755)
-                env = dict(os.environ, PATH=f"{root}:{os.environ['PATH']}", LOG=str(root / 'log'),
-                           GITHUB_OUTPUT=str(root / 'output'), MERGED=merged, BUILD_OUTCOME=build)
-                subprocess.run(['bash', '-eu', '-c', script], cwd=root, env=env, check=True, capture_output=True)
-                adds = [line for line in (root / 'log').read_text().splitlines() if line.startswith('add ')]
-                self.assertIn('add refresh_status.json', adds)
-                self.assertEqual(any('all_discounts.csv' in line for line in adds), expected)
+        self.assertNotIn("git add", commit, "Scraped data must not be committed back to GitHub")
+        self.assertNotIn("git commit", commit)
+        self.assertNotIn("git push", commit)
+        self.assertNotIn("name: Trigger website deployment", workflow, "No data is pushed, so nothing deploys from main")
         self.assertIn("always() && steps.scrape.outcome == 'failure'", workflow)
 
 

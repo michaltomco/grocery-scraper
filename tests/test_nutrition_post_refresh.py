@@ -17,29 +17,25 @@ class PostRefreshTests(unittest.TestCase):
         spec.loader.exec_module(module)
         return module
 
-    def committed_inputs(self, base):
-        data = base / 'repo'
+    def refresh_inputs(self, base):
+        data = base / 'data'
         data.mkdir()
-        subprocess.run(['git', 'init', str(data)], check=True, capture_output=True)
         status = {'merge': {'status': 'merged'}, 'retailers': {'B': {'status': 'refreshed'}}}
         for name, value in [('refresh_status.json', json.dumps(status)),
                             ('nutrition_cache.json', '{}'), ('all_discounts.csv', 'product\ntomato\n')]:
             (data / name).write_text(value)
-        subprocess.run(['git', '-C', str(data), 'add', '.'], check=True)
-        subprocess.run(['git', '-C', str(data), '-c', 'user.name=Test', '-c', 'user.email=test@example.org',
-                        'commit', '-m', 'inputs'], check=True, capture_output=True)
         return data, status
 
-    def test_snapshot_committed_bytes_hashes_and_rejects_unpublished_data(self):
+    def test_snapshot_hashes_inputs_and_rejects_missing_data(self):
         post = self.module()
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
-            data, status = self.committed_inputs(base)
+            data, status = self.refresh_inputs(base)
             manifest = post.create_snapshot(data, base / 'snapshot')
-            self.assertEqual(manifest['schema_version'], 1)
+            self.assertEqual(manifest['schema_version'], 2)
             self.assertEqual(post.verify_snapshot(base / 'snapshot', status), manifest)
-            (data / 'nutrition_cache.json').write_text('{"modified": true}')
-            with self.assertRaisesRegex(ValueError, 'committed'):
+            (data / 'all_discounts.csv').unlink()
+            with self.assertRaisesRegex(ValueError, 'missing input'):
                 post.create_snapshot(data, base / 'unpublished')
             (base / 'snapshot' / 'all_discounts.csv').write_text('tampered')
             with self.assertRaisesRegex(ValueError, 'hash'):
@@ -49,7 +45,7 @@ class PostRefreshTests(unittest.TestCase):
         post = self.module()
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
-            data, status = self.committed_inputs(base)
+            data, status = self.refresh_inputs(base)
             post.create_snapshot(data, base / 'source')
             names = ['refresh-status', 'nutrition-review-inputs']
             def runner(cmd, **kwargs):
@@ -75,13 +71,13 @@ class PostRefreshTests(unittest.TestCase):
             self.assertFalse(result['run'])
             self.assertIn('immutable snapshot', result['reason'])
 
-    def test_manifest_rejects_schema_commit_and_arbitrary_paths(self):
+    def test_manifest_rejects_schema_hash_and_arbitrary_paths(self):
         post = self.module()
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
-            data, status = self.committed_inputs(base)
+            data, status = self.refresh_inputs(base)
             original = post.create_snapshot(data, base / 'snapshot')
-            for changes in ({'schema_version': 2}, {'source_commit': 'not-a-commit'},
+            for changes in ({'schema_version': 1}, {'data_sha256': 'not-a-hash'},
                             {'sha256': {'../outside': '0' * 64}}):
                 (base / 'snapshot/manifest.json').write_text(json.dumps({**original, **changes}))
                 with self.assertRaisesRegex(ValueError, 'manifest'):
@@ -121,7 +117,7 @@ class PostRefreshTests(unittest.TestCase):
         post = self.module()
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
-            data, status = self.committed_inputs(base)
+            data, status = self.refresh_inputs(base)
             manifest = post.create_snapshot(data, base / 'inputs')
             calls = []
             def runner(cmd, **kwargs):
@@ -132,7 +128,7 @@ class PostRefreshTests(unittest.TestCase):
                 return subprocess.run(cmd, **kwargs)
             result = post.run_pipeline(base / 'inputs', base / 'out', base / 'state',
                 sys.executable, 'scorer.py', dry_run=True, runner=runner, code_dir=ROOT)
-            self.assertEqual(result['inputs']['head'], manifest['source_commit'])
+            self.assertEqual(result['inputs']['head'], manifest['data_sha256'])
             self.assertFalse(any(cmd[0] == 'git' for cmd, _ in calls))
             scorer = next(cmd for cmd, _ in calls if 'scorer.py' in cmd)
             self.assertEqual(scorer[scorer.index('--data-dir') + 1], str(base / 'inputs'))
@@ -246,7 +242,7 @@ class PostRefreshTests(unittest.TestCase):
         post = self.module()
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
-            data, _ = self.committed_inputs(base)
+            data, _ = self.refresh_inputs(base)
             self.assertEqual(post.main(['snapshot', '--data-dir', str(data), '--out-dir', str(base / 'snapshot')]), 0)
             output = base / 'github-output'
             self.assertEqual(post.main(['gate', '--status', str(data / 'refresh_status.json'),

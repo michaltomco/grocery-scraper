@@ -32,6 +32,6 @@ The hourly schedule checks for the 06:00 Europe/Prague window, including dayligh
 
 A category/page fetch error must fail the scrape, not silently truncate a store snapshot. The documented Albert PDF recovery is an explicitly bounded exception: only reviewed cover cards are supported and coverage is reported as partial. Previously saved snapshots are retained on source/parser failure. The orchestrator rejects unchanged, empty, stale, or malformed-timestamp snapshots before merging. A failed retailer does not stop later retailers: healthy snapshots can be merged, built and published, while the overall workflow remains failed to expose the source problem.
 
-After a successful changed-data push, the workflow explicitly dispatches `pages.yml` using `GITHUB_TOKEN` with `actions: write`; pushes made with that token do not themselves trigger the Pages push workflow. The deployment job rebuilds from main. No changed data means no deployment dispatch.
+Scraped data is not versioned on GitHub. The refresh updates the CSVs, the image cache and the built dashboard on the runner only; the workflow keeps `refresh_status.json` as a run artifact and never commits or pushes data. Because nothing is pushed to main, there is no Pages deployment of scraped data.
 
 The manual `kupi-connectivity.yml` workflow can reproduce hosted-runner connectivity problems without modifying price data. Its expected result is failure while the upstream challenge remains in place.

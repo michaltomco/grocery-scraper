@@ -17,19 +17,17 @@ INPUT_FILES = ('refresh_status.json', 'nutrition_cache.json', 'all_discounts.csv
 
 
 def create_snapshot(data_dir, out_dir):
-    """Freeze only bytes present in the committed data HEAD, never dirty output."""
+    """Freeze the exact bytes produced by this refresh run as a hash-addressed snapshot."""
     data_dir, out_dir = Path(data_dir).resolve(), Path(out_dir)
-    head = subprocess.run(['git', '-C', str(data_dir), 'rev-parse', 'HEAD'],
-                          check=True, capture_output=True, text=True).stdout.strip()
     contents = {}
     for name in INPUT_FILES:
-        committed = subprocess.run(['git', '-C', str(data_dir), 'show', f'{head}:{name}'],
-                                   check=True, capture_output=True).stdout
-        if not (data_dir / name).is_file() or (data_dir / name).read_bytes() != committed:
-            raise ValueError(f'input differs from committed data: {name}')
-        contents[name] = committed
-    manifest = {'schema_version': 1, 'source_commit': head,
-                'sha256': {name: hashlib.sha256(value).hexdigest() for name, value in contents.items()}}
+        path = data_dir / name
+        if not path.is_file():
+            raise ValueError(f'missing input: {name}')
+        contents[name] = path.read_bytes()
+    sha256 = {name: hashlib.sha256(value).hexdigest() for name, value in contents.items()}
+    data_sha256 = hashlib.sha256(json.dumps(sha256, sort_keys=True).encode()).hexdigest()
+    manifest = {'schema_version': 2, 'data_sha256': data_sha256, 'sha256': sha256}
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, value in contents.items():
         (out_dir / name).write_bytes(value)
@@ -40,12 +38,14 @@ def create_snapshot(data_dir, out_dir):
 def verify_snapshot(data_dir, status=None):
     data_dir = Path(data_dir)
     manifest = json.loads((data_dir / 'manifest.json').read_text())
-    if (manifest.get('schema_version') != 1
-            or not re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', str(manifest.get('source_commit', '')))
-            or set(manifest.get('sha256', {})) != set(INPUT_FILES)):
-        raise ValueError('invalid snapshot manifest schema, source commit or filenames')
+    sha256 = manifest.get('sha256', {})
+    if (manifest.get('schema_version') != 2
+            or not re.fullmatch(r'[0-9a-f]{64}', str(manifest.get('data_sha256', '')))
+            or set(sha256) != set(INPUT_FILES)
+            or manifest['data_sha256'] != hashlib.sha256(json.dumps(sha256, sort_keys=True).encode()).hexdigest()):
+        raise ValueError('invalid snapshot manifest schema, data hash or filenames')
     for name in INPUT_FILES:
-        if hashlib.sha256((data_dir / name).read_bytes()).hexdigest() != manifest['sha256'][name]:
+        if hashlib.sha256((data_dir / name).read_bytes()).hexdigest() != sha256[name]:
             raise ValueError(f'snapshot hash mismatch: {name}')
     if status is not None and json.loads((data_dir / 'refresh_status.json').read_text()) != status:
         raise ValueError('snapshot status differs from triggering status')
@@ -111,7 +111,7 @@ def run_pipeline(data_dir, out_dir, state_dir, laya_python, scorer, limit=3,
     if (data_dir / 'manifest.json').exists():
         trigger = out_dir / 'trigger-status.json'
         status = json.loads(trigger.read_text()) if trigger.exists() else None
-        head = verify_snapshot(data_dir, status)['source_commit']
+        head = verify_snapshot(data_dir, status)['data_sha256']
     else:
         head = runner(['git', '-C', str(data_dir), 'rev-parse', 'HEAD'],
                       check=True, capture_output=True, text=True, timeout=30, shell=False).stdout.strip()

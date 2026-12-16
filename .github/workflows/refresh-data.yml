@@ -75,22 +75,10 @@ jobs:
           MERGED: ${{ steps.scrape.outputs.merged }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
         run: |
-          # A status-only commit deploys the previously committed safe snapshots.
-          # Never stage partially written merge output or a failed site build.
+          # Data is no longer versioned on GitHub: the scrape updates local CSVs,
+          # the image cache and the built dashboard on this runner only.
           test -f refresh_status.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add refresh_status.json
-          if [ "$MERGED" = true ] && [ "$BUILD_OUTCOME" = success ]; then
-            git add albert.csv billa.csv lidl.csv tesco.csv all_discounts.csv history.csv nutrition_cache.json site/img
-          fi
-          if git diff --cached --quiet; then
-            echo "No refreshed data changes to commit."
-          else
-            git commit -m "chore: daily scrape $(TZ=Europe/Prague date +%F) [github-actions]"
-            git push origin main
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
+          echo "Data kept on the runner; nothing to commit."
 
       - name: Create immutable nutrition review inputs
         id: snapshot
@@ -106,12 +94,6 @@ jobs:
           name: nutrition-review-inputs
           path: nutrition-review-inputs/
           if-no-files-found: error
-
-      - name: Trigger website deployment
-        if: always() && steps.commit.outcome == 'success' && steps.commit.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" -f ref=main
 
       - name: Report refresh failures
         if: always() && steps.scrape.outcome == 'failure'

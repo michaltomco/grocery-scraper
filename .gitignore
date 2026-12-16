@@ -165,11 +165,16 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# generated dashboard: generated HTML stays local, but normalized product
-# thumbnails are versioned so GitHub Pages does not rely on Kupi CDN downloads.
-/site/*
-!/site/img/
-!/site/img/**
+# generated dashboard and scraped data stay local; only the code is versioned.
+# GitHub history no longer carries snapshots, so no thumbnails are exempt.
+/site/
+/index.html
+*.csv
+refresh_status.json
+.nd_batches/
+.nd_fb/
+.nd_sec/
+.nd_sec_js/
 .mypy_cache/
 .dmypy.json
 dmypy.json
