@@ -1,0 +1,458 @@
+{
+  "format_version": 1,
+  "notes": "Literal existing assertEqual examples; not newly executed outcomes. Arrays also represent tuples. Non-null select_field selects a returned object field. Supplement with the full test inventory.",
+  "cases": [
+    {
+      "function": "normalized",
+      "arguments": [
+        {
+          "price": "49,90",
+          "product_name": "Brambory 1 kg"
+        }
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": [
+        49.9,
+        "kg"
+      ],
+      "source": "tests/test_build_site.py:393"
+    },
+    {
+      "function": "normalized",
+      "arguments": [
+        {
+          "price": "12.5",
+          "product_name": "Avokádo 1 ks"
+        }
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": [
+        12.5,
+        "ks"
+      ],
+      "source": "tests/test_build_site.py:397"
+    },
+    {
+      "function": "fmt_cz",
+      "arguments": [
+        "2026-08-05 - 2026-08-05"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "5.8.2026",
+      "source": "tests/test_build_site.py:403"
+    },
+    {
+      "function": "fmt_cz",
+      "arguments": [
+        "2026-08-05 - 2026-08-09"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "5.8 – 9.8.2026",
+      "source": "tests/test_build_site.py:404"
+    },
+    {
+      "function": "rda_percent",
+      "arguments": [
+        "Vitamin C",
+        45,
+        "mg"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": 50,
+      "source": "tests/test_build_site.py:407"
+    },
+    {
+      "function": "rda_percent",
+      "arguments": [
+        "Vitamin A",
+        450,
+        "µg"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": 50,
+      "source": "tests/test_build_site.py:408"
+    },
+    {
+      "function": "rda_percent",
+      "arguments": [
+        "Vitamin A",
+        157,
+        "ug"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": 17,
+      "source": "tests/test_build_site.py:409"
+    },
+    {
+      "function": "rda_amount_in_unit",
+      "arguments": [
+        "Vitamin A",
+        "mg"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": 0.9,
+      "source": "tests/test_build_site.py:410"
+    },
+    {
+      "function": "canonical_product_name",
+      "arguments": [
+        "Avokádo Ready to eat Bio 1 ks"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "avokado_ready_to_eat_bio",
+      "source": "tests/test_common.py:73"
+    },
+    {
+      "function": "canonical_product_name",
+      "arguments": [
+        "Marináda Avokádo 80 ml"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "marinada_avokado",
+      "source": "tests/test_common.py:79"
+    },
+    {
+      "function": "canonical_product_name",
+      "arguments": [
+        "Omáčky Avokádo 270 g"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "omacky_avokado",
+      "source": "tests/test_common.py:85"
+    },
+    {
+      "function": "canonical_product_name",
+      "arguments": [
+        "Omáčka Avokádo 270 g"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "omacka_avokado",
+      "source": "tests/test_common.py:86"
+    },
+    {
+      "function": "canonical_product_name",
+      "arguments": [
+        "Rajčata cherry 250 g"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "rajcata_cherry",
+      "source": "tests/test_common.py:89"
+    },
+    {
+      "function": "canonical_product_name",
+      "arguments": [
+        "Rajčata keříková 250 g"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "rajcata_cherry",
+      "source": "tests/test_common.py:90"
+    },
+    {
+      "function": "canonical_product_name",
+      "arguments": [
+        "Meloun vodní 1 kg"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "meloun_vodni",
+      "source": "tests/test_common.py:93"
+    },
+    {
+      "function": "canonical_product_name",
+      "arguments": [
+        "Meloun cukrový 1 kg"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "meloun",
+      "source": "tests/test_common.py:94"
+    },
+    {
+      "function": "canonical_product_name",
+      "arguments": [
+        "Kompot jahody Giana 400 g"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "kompot_jahody_giana",
+      "source": "tests/test_common.py:97"
+    },
+    {
+      "function": "canonical_product_name",
+      "arguments": [
+        "Zelí bílé kysané Albert 500 g"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "zeli",
+      "source": "tests/test_common.py:103"
+    },
+    {
+      "function": "canonical_product_name",
+      "arguments": [
+        "Zelí červené kysané Albert 500 g"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "zeli_cervene",
+      "source": "tests/test_common.py:104"
+    },
+    {
+      "function": "normalize_unit_price",
+      "arguments": [
+        "12,50 Kč / 100 g"
+      ],
+      "keyword_arguments": {},
+      "select_field": "price_per_kg",
+      "expected": 125.0,
+      "source": "tests/test_common.py:107"
+    },
+    {
+      "function": "normalize_unit_price",
+      "arguments": [
+        "39,80 Kč / 2 ks"
+      ],
+      "keyword_arguments": {},
+      "select_field": "price_per_piece",
+      "expected": 19.9,
+      "source": "tests/test_common.py:108"
+    },
+    {
+      "function": "explicit_package_weight_grams",
+      "arguments": [
+        "Zelí bílé kysané Albert 500 g"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": 500.0,
+      "source": "tests/test_common.py:111"
+    },
+    {
+      "function": "explicit_volume_liters",
+      "arguments": [
+        "Mléko 1 l"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": 1.0,
+      "source": "tests/test_common.py:118"
+    },
+    {
+      "function": "explicit_volume_liters",
+      "arguments": [
+        "Zmrzlina 100 ml"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": 0.1,
+      "source": "tests/test_common.py:119"
+    },
+    {
+      "function": "explicit_volume_liters",
+      "arguments": [
+        "Nápoj 1,5 l"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": 1.5,
+      "source": "tests/test_common.py:120"
+    },
+    {
+      "function": "explicit_volume_liters_for",
+      "arguments": [
+        8.9,
+        "Mléko 1 l"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": [
+        8.9,
+        "l"
+      ],
+      "source": "tests/test_common.py:129"
+    },
+    {
+      "function": "explicit_volume_liters_for",
+      "arguments": [
+        99.9,
+        "Zmrzlina 100 ml"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": [
+        999.0,
+        "l"
+      ],
+      "source": "tests/test_common.py:130"
+    },
+    {
+      "function": "explicit_volume_liters_for",
+      "arguments": [
+        14.9,
+        "Zelí bílé kysané 500 g"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": [
+        null,
+        ""
+      ],
+      "source": "tests/test_common.py:132"
+    },
+    {
+      "function": "stated_volume_liters",
+      "arguments": [
+        "21,72 Kč / 100 ml"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": 0.1,
+      "source": "tests/test_common.py:137"
+    },
+    {
+      "function": "stated_volume_liters",
+      "arguments": [
+        "8,90 Kč / 1 l"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": 1.0,
+      "source": "tests/test_common.py:138"
+    },
+    {
+      "function": "stated_volume_liters_for",
+      "arguments": [
+        99.9,
+        "21,72 Kč / 100 ml"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": [
+        217.2,
+        "l"
+      ],
+      "source": "tests/test_common.py:144"
+    },
+    {
+      "function": "stated_volume_liters_for",
+      "arguments": [
+        8.9,
+        "8,90 Kč / 1 l"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": [
+        8.9,
+        "l"
+      ],
+      "source": "tests/test_common.py:145"
+    },
+    {
+      "function": "stated_volume_liters_for",
+      "arguments": [
+        89.9,
+        "11,24 Kč / 1 l"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": [
+        11.24,
+        "l"
+      ],
+      "source": "tests/test_common.py:147"
+    },
+    {
+      "function": "stated_volume_liters_for",
+      "arguments": [
+        14.9,
+        "29,90 Kč / 1 kg"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": [
+        null,
+        ""
+      ],
+      "source": "tests/test_common.py:149"
+    },
+    {
+      "function": "resolve_nutrition_query",
+      "arguments": [
+        "salat_polnicek"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "lamb lettuce raw",
+      "source": "tests/test_nutrition.py:182"
+    },
+    {
+      "function": "resolve_nutrition_query",
+      "arguments": [
+        "salat_krupavy_crispy"
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": "iceberg lettuce raw",
+      "source": "tests/test_nutrition.py:185"
+    },
+    {
+      "function": "describe_change",
+      "arguments": [
+        20.0,
+        25.0
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": [
+        "dropped",
+        -5.0,
+        -20.0
+      ],
+      "source": "tests/test_report.py:35"
+    },
+    {
+      "function": "describe_change",
+      "arguments": [
+        30.0,
+        25.0
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": [
+        "increased",
+        5.0,
+        20.0
+      ],
+      "source": "tests/test_report.py:36"
+    },
+    {
+      "function": "describe_change",
+      "arguments": [
+        25.0,
+        null
+      ],
+      "keyword_arguments": {},
+      "select_field": null,
+      "expected": [
+        "unchanged",
+        null,
+        null
+      ],
+      "source": "tests/test_report.py:37"
+    }
+  ]
+}

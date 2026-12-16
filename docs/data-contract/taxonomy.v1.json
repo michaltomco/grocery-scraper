@@ -1,0 +1,404 @@
+{
+  "version": "1.0-draft",
+  "language": "cs",
+  "scope": "food_and_drink",
+  "categories": [
+    {
+      "id": "produce",
+      "parent_id": null,
+      "label_cs": "Ovoce a zelenina",
+      "kind": "department"
+    },
+    {
+      "id": "produce.fruit",
+      "parent_id": "produce",
+      "label_cs": "Ovoce",
+      "kind": "category"
+    },
+    {
+      "id": "produce.vegetables",
+      "parent_id": "produce",
+      "label_cs": "Zelenina",
+      "kind": "category"
+    },
+    {
+      "id": "produce.herbs",
+      "parent_id": "produce",
+      "label_cs": "Čerstvé bylinky",
+      "kind": "category"
+    },
+    {
+      "id": "produce.mushrooms",
+      "parent_id": "produce",
+      "label_cs": "Houby",
+      "kind": "category"
+    },
+    {
+      "id": "bakery",
+      "parent_id": null,
+      "label_cs": "Pečivo",
+      "kind": "department"
+    },
+    {
+      "id": "bakery.bread",
+      "parent_id": "bakery",
+      "label_cs": "Chléb",
+      "kind": "category"
+    },
+    {
+      "id": "bakery.rolls",
+      "parent_id": "bakery",
+      "label_cs": "Rohlíky a housky",
+      "kind": "category"
+    },
+    {
+      "id": "bakery.sweet_bakery",
+      "parent_id": "bakery",
+      "label_cs": "Sladké pečivo",
+      "kind": "category"
+    },
+    {
+      "id": "bakery.crispbread",
+      "parent_id": "bakery",
+      "label_cs": "Trvanlivé pečivo",
+      "kind": "category"
+    },
+    {
+      "id": "dairy_eggs_alternatives",
+      "parent_id": null,
+      "label_cs": "Mléčné, vejce a alternativy",
+      "kind": "department"
+    },
+    {
+      "id": "dairy_eggs_alternatives.milk",
+      "parent_id": "dairy_eggs_alternatives",
+      "label_cs": "Mléko",
+      "kind": "category"
+    },
+    {
+      "id": "dairy_eggs_alternatives.yogurt",
+      "parent_id": "dairy_eggs_alternatives",
+      "label_cs": "Jogurty a zakysané výrobky",
+      "kind": "category"
+    },
+    {
+      "id": "dairy_eggs_alternatives.cheese",
+      "parent_id": "dairy_eggs_alternatives",
+      "label_cs": "Sýry a tvarohy",
+      "kind": "category"
+    },
+    {
+      "id": "dairy_eggs_alternatives.cream",
+      "parent_id": "dairy_eggs_alternatives",
+      "label_cs": "Smetany",
+      "kind": "category"
+    },
+    {
+      "id": "dairy_eggs_alternatives.butter",
+      "parent_id": "dairy_eggs_alternatives",
+      "label_cs": "Máslo a mléčné tuky",
+      "kind": "category"
+    },
+    {
+      "id": "dairy_eggs_alternatives.eggs",
+      "parent_id": "dairy_eggs_alternatives",
+      "label_cs": "Vejce",
+      "kind": "category"
+    },
+    {
+      "id": "dairy_eggs_alternatives.plant_yogurt",
+      "parent_id": "dairy_eggs_alternatives",
+      "label_cs": "Rostlinné alternativy jogurtů",
+      "kind": "category"
+    },
+    {
+      "id": "dairy_eggs_alternatives.plant_cheese",
+      "parent_id": "dairy_eggs_alternatives",
+      "label_cs": "Rostlinné alternativy sýrů",
+      "kind": "category"
+    },
+    {
+      "id": "meat_fish",
+      "parent_id": null,
+      "label_cs": "Maso a ryby",
+      "kind": "department"
+    },
+    {
+      "id": "meat_fish.meat",
+      "parent_id": "meat_fish",
+      "label_cs": "Maso",
+      "kind": "category"
+    },
+    {
+      "id": "meat_fish.fish",
+      "parent_id": "meat_fish",
+      "label_cs": "Ryby a mořské plody",
+      "kind": "category"
+    },
+    {
+      "id": "meat_fish.processed_meat",
+      "parent_id": "meat_fish",
+      "label_cs": "Uzeniny",
+      "kind": "category"
+    },
+    {
+      "id": "staples",
+      "parent_id": null,
+      "label_cs": "Obiloviny, luštěniny a ořechy",
+      "kind": "department"
+    },
+    {
+      "id": "staples.grains",
+      "parent_id": "staples",
+      "label_cs": "Rýže a další obiloviny",
+      "kind": "category"
+    },
+    {
+      "id": "staples.pasta",
+      "parent_id": "staples",
+      "label_cs": "Těstoviny",
+      "kind": "category"
+    },
+    {
+      "id": "staples.legumes",
+      "parent_id": "staples",
+      "label_cs": "Luštěniny",
+      "kind": "category"
+    },
+    {
+      "id": "staples.nuts_seeds",
+      "parent_id": "staples",
+      "label_cs": "Ořechy a semínka",
+      "kind": "category"
+    },
+    {
+      "id": "staples.breakfast_cereals",
+      "parent_id": "staples",
+      "label_cs": "Vločky a cereálie",
+      "kind": "category"
+    },
+    {
+      "id": "staples.plant_protein",
+      "parent_id": "staples",
+      "label_cs": "Tofu, tempeh a další rostlinné bílkoviny",
+      "kind": "category"
+    },
+    {
+      "id": "cooking",
+      "parent_id": null,
+      "label_cs": "Vaření a pečení",
+      "kind": "department"
+    },
+    {
+      "id": "cooking.flour",
+      "parent_id": "cooking",
+      "label_cs": "Mouka",
+      "kind": "category"
+    },
+    {
+      "id": "cooking.oils_fats",
+      "parent_id": "cooking",
+      "label_cs": "Oleje a rostlinné tuky",
+      "kind": "category"
+    },
+    {
+      "id": "cooking.nut_butters",
+      "parent_id": "cooking",
+      "label_cs": "Ořechová másla",
+      "kind": "category"
+    },
+    {
+      "id": "cooking.sugar_sweeteners",
+      "parent_id": "cooking",
+      "label_cs": "Cukr, med a sladidla",
+      "kind": "category"
+    },
+    {
+      "id": "cooking.seasoning",
+      "parent_id": "cooking",
+      "label_cs": "Koření a dochucovadla",
+      "kind": "category"
+    },
+    {
+      "id": "cooking.sauces",
+      "parent_id": "cooking",
+      "label_cs": "Omáčky, dresinky a protlaky",
+      "kind": "category"
+    },
+    {
+      "id": "cooking.baking_ingredients",
+      "parent_id": "cooking",
+      "label_cs": "Přísady na pečení",
+      "kind": "category"
+    },
+    {
+      "id": "prepared",
+      "parent_id": null,
+      "label_cs": "Hotová jídla a lahůdky",
+      "kind": "department"
+    },
+    {
+      "id": "prepared.meals",
+      "parent_id": "prepared",
+      "label_cs": "Hotová jídla",
+      "kind": "category"
+    },
+    {
+      "id": "prepared.spreads",
+      "parent_id": "prepared",
+      "label_cs": "Pomazánky",
+      "kind": "category"
+    },
+    {
+      "id": "prepared.salads",
+      "parent_id": "prepared",
+      "label_cs": "Připravené saláty",
+      "kind": "category"
+    },
+    {
+      "id": "prepared.soups",
+      "parent_id": "prepared",
+      "label_cs": "Polévky",
+      "kind": "category"
+    },
+    {
+      "id": "drinks",
+      "parent_id": null,
+      "label_cs": "Nápoje",
+      "kind": "department"
+    },
+    {
+      "id": "drinks.water",
+      "parent_id": "drinks",
+      "label_cs": "Vody",
+      "kind": "category"
+    },
+    {
+      "id": "drinks.juice",
+      "parent_id": "drinks",
+      "label_cs": "Džusy a šťávy",
+      "kind": "category"
+    },
+    {
+      "id": "drinks.smoothies",
+      "parent_id": "drinks",
+      "label_cs": "Smoothies",
+      "kind": "category"
+    },
+    {
+      "id": "drinks.soft_drinks",
+      "parent_id": "drinks",
+      "label_cs": "Limonády a ostatní nealko",
+      "kind": "category"
+    },
+    {
+      "id": "drinks.plant_drinks",
+      "parent_id": "drinks",
+      "label_cs": "Rostlinné nápoje",
+      "kind": "category"
+    },
+    {
+      "id": "drinks.coffee",
+      "parent_id": "drinks",
+      "label_cs": "Káva a kakao",
+      "kind": "category"
+    },
+    {
+      "id": "drinks.tea",
+      "parent_id": "drinks",
+      "label_cs": "Čaj",
+      "kind": "category"
+    },
+    {
+      "id": "drinks.alcohol",
+      "parent_id": "drinks",
+      "label_cs": "Alkohol",
+      "kind": "category"
+    },
+    {
+      "id": "snacks",
+      "parent_id": null,
+      "label_cs": "Sladkosti a snacky",
+      "kind": "department"
+    },
+    {
+      "id": "snacks.sweets",
+      "parent_id": "snacks",
+      "label_cs": "Sladkosti",
+      "kind": "category"
+    },
+    {
+      "id": "snacks.biscuits",
+      "parent_id": "snacks",
+      "label_cs": "Sušenky a oplatky",
+      "kind": "category"
+    },
+    {
+      "id": "snacks.salty_snacks",
+      "parent_id": "snacks",
+      "label_cs": "Slané snacky",
+      "kind": "category"
+    },
+    {
+      "id": "snacks.ice_cream",
+      "parent_id": "snacks",
+      "label_cs": "Zmrzliny a mražené dezerty",
+      "kind": "category"
+    },
+    {
+      "id": "baby_food",
+      "parent_id": null,
+      "label_cs": "Dětská výživa",
+      "kind": "department"
+    },
+    {
+      "id": "baby_food.infant_milk",
+      "parent_id": "baby_food",
+      "label_cs": "Kojenecká mléka",
+      "kind": "category"
+    },
+    {
+      "id": "baby_food.baby_meals",
+      "parent_id": "baby_food",
+      "label_cs": "Příkrmy a kaše",
+      "kind": "category"
+    },
+    {
+      "id": "unclassified",
+      "parent_id": null,
+      "label_cs": "Nezařazené",
+      "kind": "department"
+    }
+  ],
+  "facets": {
+    "form": [
+      "fresh",
+      "frozen",
+      "dried",
+      "canned",
+      "prepared",
+      "unknown"
+    ],
+    "preparation": [
+      "whole",
+      "cut",
+      "cooked",
+      "fermented",
+      "pureed",
+      "beverage",
+      "unknown"
+    ],
+    "attributes": [
+      "organic",
+      "plant_based",
+      "lactose_free",
+      "gluten_free"
+    ],
+    "storage": [
+      "ambient",
+      "chilled",
+      "frozen",
+      "unknown"
+    ]
+  }
+}

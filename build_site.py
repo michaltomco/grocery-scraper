@@ -26,6 +26,7 @@ from pathlib import Path
 
 from scrapers.common import (
     canonical_product_name,
+    coupon_status,
     read_csv,
     ROOT,
     HISTORY_CSV,
@@ -469,6 +470,24 @@ def parse_ts(value: str) -> datetime:
     return datetime.min
 
 
+COUPON_BADGE_CSS = """
+.coupon-badge { display:inline-block; margin-left:6px; padding:2px 5px;
+  border:1px solid var(--border); border-radius:4px; font-size:.7rem;
+  font-weight:500; white-space:nowrap; vertical-align:middle; }
+.coupon-badge[data-is-coupon="true"] { color:var(--accent); }
+"""
+
+
+def coupon_badge(value: object) -> str:
+    labels = {
+        True: ("Yes", "true", "Discount comes from a coupon"),
+        False: ("No", "false", "Source explicitly identifies a discount without a coupon"),
+        None: ("Unknown", "unknown", "Source does not specify whether a coupon is required"),
+    }
+    label, flag, title = labels[coupon_status(value)]
+    return f'<span class="coupon-badge" data-is-coupon="{flag}" title="{title}">Coupon: {label}</span>'
+
+
 def esc(text: str) -> str:
     return (str(text).replace("&", "&amp;").replace("<", "&lt;")
             .replace(">", "&gt;").replace('"', "&quot;"))
@@ -809,7 +828,7 @@ def render_product_page(pretty, image_html, nutrition_sections, source_html,
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(pretty)} · Grocery Prices</title>
 <script>{head_js_inline}</script>
-<style>{PRODUCT_PAGE_CSS}</style></head><body>
+<style>{PRODUCT_PAGE_CSS}{COUPON_BADGE_CSS}</style></head><body>
 <p><a class="back-button" href="{esc(back_href)}">Back</a></p>
 {freshness_panel()}
 <div class="title-row"><h1>{esc(pretty)}</h1><div class="produce-nav">{previous_html}{next_html}</div></div>
@@ -849,7 +868,7 @@ def write_product_pages(products, nutrition, exact_page_slugs=None):
                 f'<tr data-store="{esc(e.get("store", ""))}" data-start="{esc(parsed_date_range(e.get("date_range", ""))[0])}" data-end="{esc(parsed_date_range(e.get("date_range", ""))[1])}">'
                 f'<td class="discount-produce">{exact_link(esc(e.get("raw_name", product)), e.get("raw_name", product), e.get("store", ""), exact_page_slugs)}</td>'
                 f'<td>{store_chip(e.get("store", ""))}</td>'
-                f'<td class="discount-price">{esc(_price_cell(e))}</td>'
+                f'<td class="discount-price">{esc(_price_cell(e))}{coupon_badge(e.get("is_coupon"))}</td>'
                 f'<td>{detail_timeline(e.get("date_range", ""), e.get("store", ""), today_iso)}</td></tr>'
             )
             for e in sorted(entries, key=lambda x: (x.get("val") is None, x.get("val") if x.get("val") is not None else float("inf"), x.get("store", "")))
@@ -993,6 +1012,7 @@ def build() -> str:
         end = _iso(en)
         source_identity = r.get("product_id", "") or r.get("product_name", "")
         offer_key = (
+            coupon_status(r.get("is_coupon")),
             product,
             category,
             store,
@@ -1011,6 +1031,7 @@ def build() -> str:
                 "unit": unit,
                 "date_range": r.get("date_range", ""),
                 "raw_name": r.get("product_name", product),
+                "is_coupon": coupon_status(r.get("is_coupon")),
                 "product_id": r.get("product_id", ""),
                 "image_url": r.get("image_url", ""),
                 "_end": end,
@@ -1026,6 +1047,7 @@ def build() -> str:
     current_entries = {}
     for entry in source_entries.values():
         visual_key = (
+            entry.get("is_coupon"),
             entry["product"],
             entry["category"],
             entry["store"],
@@ -1095,6 +1117,7 @@ def build() -> str:
                 _real_price = _loyalty_price
             exact_rows[_page_slug] = {
                 "raw_name": _name,
+                "is_coupon": coupon_status(_r.get("is_coupon")),
                 "pretty": display_name(canonical_product_name(_name), _name),
                 "canonical_product_name": canonical_product_name(_name),
                 "product_id": _r.get("product_id", ""),
@@ -1218,7 +1241,7 @@ def build() -> str:
                 price_label = f'{v:.2f} / {e["unit"]}' if e["unit"] else f'{v:.2f} (unit unknown)'
                 pp_cells.append(
                     f'<div class="ppcell" data-store="{esc(e["store"])}" data-category="{esc(e["filter_category"])}" data-source-category="{esc(e["category"])}" data-line="{esc(line_id)}">'
-                    f'<span class="pprice">{esc(price_label)}</span>{logo}</div>'
+                    f'<span class="pprice">{esc(price_label)}</span>{coupon_badge(e.get("is_coupon"))}{logo}</div>'
                 )
             # Render date cells only for a fully parseable range. A malformed
             # upstream value remains visible as a price row rather than crashing
@@ -1309,6 +1332,7 @@ def build() -> str:
                 # the ranking labels each offer with the store's exact name.
                 "product": entry.get("raw_name") or pretty, "url": f"products/{product}.html", "image": cache_image(entry.get("product_id", product), entry.get("image_url", ""), entry.get("store", "")), "store": entry.get("store", ""), "category": entry["filter_category"], "storeLogo": store_logo(entry.get("store", "")), "storeColor": store_color(entry.get("store", "")),
                 "price": price, "basis": basis, "factor": nutrient_factor,
+                "is_coupon": entry.get("is_coupon"), "couponBadge": coupon_badge(entry.get("is_coupon")),
                 "start": start or "", "end": end or "",
                 "values": {label: nutrient.get("value") for label, nutrient in vals.items()
                            if isinstance(nutrient, dict) and isinstance(nutrient.get("value"), (int, float)) and nutrient["value"] > 0},
@@ -1446,6 +1470,7 @@ td.prod .pname {{ display: inline-block; vertical-align: middle; max-width: calc
 td.prod .nutrition {{ display: block; margin-top: 5px; font-size: .7rem; line-height: 1.35;
   font-weight: 400; color: var(--muted); white-space: normal; }}
 td.pricelist {{ white-space: nowrap; vertical-align: middle; width: 1%; text-align: right; }}
+{COUPON_BADGE_CSS}
 .ppcell {{ display: flex; flex-direction: row; justify-content: flex-end;
   align-items: center; gap: 6px; padding: 2px 0; min-height: 22px; box-sizing: border-box; cursor: pointer; }}
 .ppcell:hover {{ filter: brightness(1.15); }}
@@ -1714,7 +1739,7 @@ function updateRanking() {{
     .filter(item => Number.isFinite(item.amount) && item.amount > 0 && Number.isFinite(item.rdas[label]) && item.rdas[label] > 0)
     .sort((a, b) => a.rdaCost - b.rdaCost)
     .slice(0, 10);
-  rankingTableBody.innerHTML = ranked.map(item => `<tr class="${{(item.datedim && !hideIrrelevant ? 'ranking-datedim ' : '') + (item.storedim && !hideIrrelevant ? 'ranking-storedim' : '')}}"><td><a class="ranking-product" href="${{item.url}}"><img data-src="${{item.image}}" decoding="async" width="36" height="36" alt="" aria-hidden="true"><span>${{item.product}}</span></a></td><td><span class="ranking-store" data-store="${{item.store}}" aria-label="${{item.store}}"><span>${{(item.price * item.rdas[label] / item.amount).toFixed(2)}} Kč</span>${{item.storeLogo}}</span></td><td class="ranking-drange" style="--store-color:${{item.storeColor}}"><div class="timeline">${{rankingDates.map((day, i) => `<span class="day${{new Date(day + 'T00:00:00Z').getUTCDay() === 1 ? ' week-start' : ''}} ${{item.start <= day && (item.end || item.start) >= day ? 'active' : ''}}" data-date="${{day}}" title="${{item.store}} · ${{rankingDateLabels[i]}}">${{rankingDow[i]}}</span>`).join('')}}</div></td><td>${{item.price.toFixed(2)}} Kč / ${{item.basis}}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">No matching RDA data</td></tr>';
+  rankingTableBody.innerHTML = ranked.map(item => `<tr class="${{(item.datedim && !hideIrrelevant ? 'ranking-datedim ' : '') + (item.storedim && !hideIrrelevant ? 'ranking-storedim' : '')}}"><td><a class="ranking-product" href="${{item.url}}"><img data-src="${{item.image}}" decoding="async" width="36" height="36" alt="" aria-hidden="true"><span>${{item.product}}</span></a></td><td><span class="ranking-store" data-store="${{item.store}}" aria-label="${{item.store}}"><span>${{(item.price * item.rdas[label] / item.amount).toFixed(2)}} Kč</span>${{item.storeLogo}}</span></td><td class="ranking-drange" style="--store-color:${{item.storeColor}}"><div class="timeline">${{rankingDates.map((day, i) => `<span class="day${{new Date(day + 'T00:00:00Z').getUTCDay() === 1 ? ' week-start' : ''}} ${{item.start <= day && (item.end || item.start) >= day ? 'active' : ''}}" data-date="${{day}}" title="${{item.store}} · ${{rankingDateLabels[i]}}">${{rankingDow[i]}}</span>`).join('')}}</div></td><td>${{item.price.toFixed(2)}} Kč / ${{item.basis}}${{item.couponBadge}}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">No matching RDA data</td></tr>';
   rankingTableBody.querySelectorAll('.ranking-store').forEach(store => store.onclick = () => setStoreHidden(store.dataset.store, !hidden.has(store.dataset.store)));
 }}
 document.getElementById('rankToggle').onclick = () => {{
